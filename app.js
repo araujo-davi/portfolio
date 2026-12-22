@@ -2,7 +2,9 @@ const store = { get: k => { try { return localStorage.getItem(k); } catch { retu
 
 /* ---------- language: the current site's dictionary plus the new lines ---------- */
 Object.assign(PT, {
-  "I'm Davi Araújo. I combine technical leadership with hands-on software development.": 'Sou Davi Araújo. Uno liderança técnica e atuação direta no desenvolvimento de software.',
+  "I'm Davi Araújo.": 'Sou Davi Araújo.',
+  'Automotive Controls Engineering Portfolio': 'Portfólio de Engenharia de Controles Automotivos',
+  'I combine technical leadership with hands-\u2060on software development.': 'Uno liderança técnica e atuação direta no desenvolvimento de software.',
   'A mechanical engineer by training, I am Product Owner for combustion and exhaust aftertreatment controls at Stellantis, taking vehicle functions from the first requirement to production.': 'Engenheiro mecânico de formação, sou Product Owner de controles de combustão e pós-tratamento na Stellantis e levo funções do veículo do primeiro requisito à produção.',
   'Get in touch': 'Entre em contato', 'Current role': 'Cargo atual', 'Product Development Coordinator at Stellantis': 'Coordenador de Desenvolvimento de Produto na Stellantis', 'Experience': 'Experiência', 'Bosch and Stellantis, since 2022': 'Bosch e Stellantis, desde 2022',
   'Latest degree': 'Formação mais recente', 'Hybrid and electric vehicles, Instituto Mauá, 2026': 'Veículos híbridos e elétricos, Instituto Mauá, 2026', 'Location and languages': 'Local e idiomas', 'São Paulo, Brazil. Native Portuguese, fluent English': 'São Paulo, Brasil. Português nativo, inglês fluente',
@@ -24,7 +26,6 @@ Object.assign(PT, {
   'Product Development Coordinator at Stellantis': 'Coordenador de Desenvolvimento de Produto na Stellantis',
   'Cylinder pressure': 'Pressão no cilindro', 'Torque by spark timing': 'Torque por avanço de ignição', 'Low load': 'Carga baixa', 'Mid load': 'Carga média', 'High load': 'Carga alta', 'Knock control': 'Controle de knock',
   'All responsibilities': 'Todas as responsabilidades', 
-  'The interactive models are simplified for teaching and use no production data.': 'Os modelos interativos são didáticos e simplificados, sem dados de produção.',
   'four cylinders in line, turbocharged': 'quatro cilindros em linha, turbo', 'six cylinders in line, two turbos': 'seis cilindros em linha, dois turbos', 'V6 driving a generator': 'V6 acionando um gerador',
   'Generator': 'Gerador', 'Turbo': 'Turbo', 'Air': 'Ar', 'Port injector': 'Injetor PFI', 'Direct injector': 'Injetor DI', 'Spark plug': 'Vela', 'Knock sensor': 'Sensor de knock', 'O₂ sensor': 'Sensor de O₂', 'Catalyst': 'Catalisador', 'Particulate filter': 'Filtro de partículas', 'Engine torque': 'Torque do motor', 'Control software': 'Software de controle'
 });
@@ -33,7 +34,7 @@ const T = s => lang === 'pt' ? PT[s] || (window.missing = (window.missing || new
 const fixed = [];
 {
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  while (w.nextNode()) { const n = w.currentNode, s = n.data.trim(); if (s && !n.parentElement.closest('script,style,#lang,.mail,.brand')) fixed.push([n, s]); }
+  while (w.nextNode()) { const n = w.currentNode, s = n.data.trim(); if (s && !n.parentElement.closest('script,style,#lang,.mail,.brand b')) fixed.push([n, s]); }
 }
 
 /* ---------- interactive cylinder ---------- */
