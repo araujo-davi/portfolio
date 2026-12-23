@@ -4,10 +4,10 @@ const store = { get: k => { try { return localStorage.getItem(k); } catch { retu
 Object.assign(PT, {
   "I'm Davi Araújo.": 'Sou Davi Araújo.',
   'Automotive Controls Engineering Portfolio': 'Portfólio de Engenharia de Controles Automotivos',
-  'I combine technical leadership with hands-\u2060on software development.': 'Uno liderança técnica e atuação direta no desenvolvimento de software.',
-  'A mechanical engineer by training, I am Product Owner for combustion and exhaust aftertreatment controls at Stellantis, taking vehicle functions from the first requirement to production.': 'Engenheiro mecânico de formação, sou Product Owner de controles de combustão e pós-tratamento na Stellantis e levo funções do veículo do primeiro requisito à produção.',
-  'Get in touch': 'Entre em contato', 'Current role': 'Cargo atual', 'Product Development Coordinator at Stellantis': 'Coordenador de Desenvolvimento de Produto na Stellantis', 'Experience': 'Experiência', 'Bosch and Stellantis, since 2022': 'Bosch e Stellantis, desde 2022',
-  'Latest degree': 'Formação mais recente', 'Hybrid and electric vehicles, Instituto Mauá, 2026': 'Veículos híbridos e elétricos, Instituto Mauá, 2026', 'Location and languages': 'Local e idiomas', 'São Paulo, Brazil. Native Portuguese, fluent English': 'São Paulo, Brasil. Português nativo, inglês fluente',
+  'I combine technical leadership with hands-\u2060on automotive software development.': 'Uno liderança técnica e atuação direta no desenvolvimento de software automotivo.',
+  'A mechanical engineer by training, I am Product Owner and technical lead for combustion and exhaust aftertreatment controls at Stellantis. Within a global team, I guide each vehicle function from its first requirement to production.': 'Engenheiro mecânico de formação, sou Product Owner e líder técnico de controles de combustão e pós-tratamento na Stellantis. Em um time global, conduzo cada função do veículo do primeiro requisito até a produção.',
+  'Get in touch': 'Entre em contato', 'Current role': 'Cargo atual', 'Product Development Coordinator at Stellantis': 'Coordenador de Desenvolvimento de Produto na Stellantis', 'Experience': 'Experiência', 'Stellantis since 2024. Bosch from 2022 to 2024, starting in the Young Talent Internship Program': 'Stellantis desde 2024. Bosch de 2022 a 2024, com início no Programa de Estágio Young Talent',
+  'Latest degree': 'Formação mais recente', 'Automotive Engineering Specialization in Hybrid and Electric Vehicles, Instituto Mauá, 2026': 'Especialização em Engenharia Automotiva, Veículos Híbridos e Elétricos, Instituto Mauá, 2026', 'Location and languages': 'Local e idiomas', 'São Paulo, Brazil. Native Portuguese, fluent English': 'São Paulo, Brasil. Português nativo, inglês fluente',
   'What I bring to a team': 'O que eu levo para um time', 'Technical leadership': 'Liderança técnica', 'Control development': 'Desenvolvimento de controles', 'Testing and problem solving': 'Testes e solução de problemas',
   'I set priorities, review control designs and approve them on the way to production release.': 'Defino prioridades, reviso projetos de controle e os aprovo no caminho até a liberação para produção.', 'Product Owner, backlog, design reviews': 'Product Owner, backlog, revisões de projeto',
   "I turn requirements into models, and models into software that runs in the vehicle's control unit.": 'Transformo requisitos em modelos, e modelos em software que roda na central eletrônica do veículo.',
@@ -24,7 +24,7 @@ Object.assign(PT, {
   'Illustrative example written for this page.': 'Exemplo ilustrativo, escrito para esta página.', 'Try the knock protection': 'Testar a proteção contra knock',
   'Résumé': 'Currículo', 'Published article': 'Artigo publicado', 'Fuel temperature': 'Temperatura do combustível', 'Feedback': 'Realimentação',
   'Product Development Coordinator at Stellantis': 'Coordenador de Desenvolvimento de Produto na Stellantis',
-  'Cylinder pressure': 'Pressão no cilindro', 'Torque by spark timing': 'Torque por avanço de ignição', 'Low load': 'Carga baixa', 'Mid load': 'Carga média', 'High load': 'Carga alta', 'Knock control': 'Controle de knock',
+  'Cylinder pressure': 'Pressão no cilindro', 'Torque by spark timing': 'Torque por avanço de ignição', 'Low load': 'Carga baixa', 'High load': 'Carga alta', 'Turbo boost': 'Com turbo', '← Advance': '← Adiantar', 'Retard →': 'Atrasar →', 'Best range': 'Faixa ideal', 'Too late': 'Tarde demais', 'Knock': 'Knock', 'Knock control': 'Controle de knock',
   'All responsibilities': 'Todas as responsabilidades', 
   'four cylinders in line, turbocharged': 'quatro cilindros em linha, turbo', 'six cylinders in line, two turbos': 'seis cilindros em linha, dois turbos', 'V6 driving a generator': 'V6 acionando um gerador',
   'Generator': 'Gerador', 'Turbo': 'Turbo', 'Air': 'Ar', 'Port injector': 'Injetor PFI', 'Direct injector': 'Injetor DI', 'Spark plug': 'Vela', 'Knock sensor': 'Sensor de knock', 'O₂ sensor': 'Sensor de O₂', 'Catalyst': 'Catalisador', 'Particulate filter': 'Filtro de partículas', 'Engine torque': 'Torque do motor', 'Control software': 'Software de controle'
@@ -38,7 +38,7 @@ const fixed = [];
 }
 
 /* ---------- interactive cylinder ---------- */
-const bench = { bar: 1.15, spark: 22, auto: false, deg: -60, playing: !still.matches, sweeps: {}, run: null, note: '' };
+const bench = { bar: 1, spark: 22, auto: false, deg: -60, playing: !still.matches, sweeps: {}, run: null, note: '' };
 const HEAT = [[320, [111, 166, 196]], [900, [120, 116, 190]], [1500, [170, 92, 140]], [2100, [226, 110, 62]], [2800, [245, 196, 96]]];
 const heat = t => {
   let i = 0; while (i < HEAT.length - 2 && t > HEAT[i + 1][0]) i++;
@@ -48,9 +48,10 @@ const heat = t => {
 const num = (v, d = 0) => v.toLocaleString(lang === 'pt' ? 'pt-BR' : 'en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 function sweep(bar) {
   if (bench.sweeps[bar]) return bench.sweeps[bar];
-  const pts = []; for (let s = 0; s <= 45; s++) pts.push({ s, ...Engine.run(s, bar) });
+  const pts = []; for (let s = -20; s <= 45; s++) pts.push({ s, ...Engine.run(s, bar) });
   const best = pts.reduce((a, b) => b.imep > a.imep ? b : a), k = pts.find(p => p.ki >= 1);
-  return bench.sweeps[bar] = { pts, best, knock: k ? k.s : null, motored: Engine.run(0, bar, false) };
+  const top = Math.min(best.s + 2, k ? k.s - .5 : 99), late = pts.findLast(p => p.ca50 >= 39).s; // past this the burn is so late that it turns unstable
+  return bench.sweeps[bar] = { pts, best, knock: k ? k.s : null, top, low: Math.max(top - 6, late), late, pmax: 1.08 * Math.max(...pts.find(p => p.s === best.s + 8).P), motored: Engine.run(0, bar, false) };
 }
 
 $('eng').innerHTML = `
@@ -93,7 +94,7 @@ function drawTrace() {
   const el = $('trace'), W = el.clientWidth, H = el.clientHeight, r = bench.run, sw = sweep(bench.bar), base = H - 24;
   if (!W) return;
   el.setAttribute('viewBox', `0 0 ${W} ${H}`);
-  TX = d => (d + 120) / 240 * W; TY = p => base - p / 118 * (base - 12);
+  TX = d => (d + 120) / 240 * W; TY = p => base - Math.min(1, p / sw.pmax) * (base - 12);
   const path = P => { let s = ''; for (let d = -120; d <= 120; d++) { let p = P[d + 180]; if (P === r.P && r.onset !== null && d >= r.onset) p += Math.sin((d - r.onset) * 1.9) * Math.min(9, 3 + 5 * (r.ki - 1)) * Math.exp(-(d - r.onset) / 13); s += `${d > -120 ? 'L' : 'M'}${TX(d).toFixed(1)} ${TY(p).toFixed(1)}`; } return s; };
   const main = path(r.P), k = r.onset !== null, sx = TX(-bench.spark);
   el.innerHTML = `<path d="${main}L${W} ${base}L0 ${base}Z" fill="${k ? 'var(--hot)' : '#6fa6c4'}" opacity=".26"/>
@@ -101,8 +102,8 @@ function drawTrace() {
    <path d="${main}" fill="none" stroke="${k ? 'var(--hot)' : 'var(--ink)'}" stroke-width="2.6" stroke-linejoin="round"/>
    <path d="M0 ${base}H${W}M${TX(0)} ${base}V${base + 6}" stroke="var(--mute)" stroke-width="1.5"/>
    <path d="M${sx} ${base}V${TY(r.P[180 - Math.round(bench.spark)]) - 30}" stroke="var(--ink)" stroke-width="2"/>
-   <g fill="var(--mute)" font-size="13.5"><text x="${sx - 7}" y="${TY(r.P[180 - Math.round(bench.spark)]) - 22}" text-anchor="end" fill="var(--ink)" font-weight="600">${lang === 'pt' ? 'Faísca' : 'Spark'}</text>
-   <text x="0" y="${H - 4}">−120°</text><text x="${TX(0)}" y="${H - 4}" text-anchor="middle">${lang === 'pt' ? 'PMS' : 'TDC'}</text><text x="${W}" y="${H - 4}" text-anchor="end">+120°</text></g>
+   <g fill="var(--mute)" font-size="13.5"><text x="${sx - 7}" y="${TY(r.P[180 - Math.round(bench.spark)]) - 22}" text-anchor="end" fill="var(--ink)" font-weight="600">${lang === 'pt' ? 'Ignição' : 'Spark'}</text>
+   <text x="0" y="${H - 4}">−120°</text><text x="${TX(0)}" y="${H - 4}" text-anchor="middle">${'TDC'}</text><text x="${W}" y="${H - 4}" text-anchor="end">+120°</text></g>
    <circle id="dot" r="5.5" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/>`;
   $('pmax').textContent = (lang === 'pt' ? 'pico ' : 'peak ') + num(Math.max(...r.P)) + ' bar';
 }
@@ -110,43 +111,48 @@ function drawHook() {
   const el = $('hook'), W = el.clientWidth, H = el.clientHeight, sw = sweep(bench.bar), best = sw.best.imep;
   if (!W) return;
   el.setAttribute('viewBox', `0 0 ${W} ${H}`);
-  const x = s => 11 + s / 45 * (W - 22), y = i => 26 + (1 - i / best) / .17 * (H - 74), ax = H - 22, k = sw.knock;
+  const pt = lang === 'pt', x = s => 11 + (45 - s) / 65 * (W - 22), y = i => 26 + (1 - i / best) / .37 * (H - 60), ax = H - 22, k = sw.knock;
   const cur = Math.min(ax - 6, y(bench.run.imep));
-  const kx = k === null ? 0 : x(k);
-  el.innerHTML = `${k === null ? '' : `<path d="M${kx} 8H${W}V${ax}H${kx}Z" fill="var(--hot)" opacity=".2"/><path d="M${kx} 8V${ax}" stroke="var(--hot)" stroke-width="2"/><text x="${W - 8}" y="${ax - 9}" text-anchor="end" font-size="14" font-weight="600" fill="var(--hot)">Knock</text>`}
+  el.innerHTML = `${k === null ? '' : `<path d="M0 22H${x(k)}V${ax}H0Z" fill="var(--hot)" opacity=".24"/><path d="M${x(k)} 22V${ax}" stroke="var(--hot)" stroke-width="2"/>`}
+   <path d="M${x(sw.top)} 22H${x(sw.low)}V${ax}H${x(sw.top)}Z" fill="#6fa6c4" opacity=".42"/><path d="M${x(sw.late)} 22H${W}V${ax}H${x(sw.late)}Z" fill="var(--mute)" opacity=".22"/>
+   <path d="M${x(0)} 22V${ax}" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="3 4"/><text x="${x(0)}" y="15" text-anchor="middle" font-size="14" fill="var(--mute)">TDC</text>
+   ${sw.best.s - bench.spark > 6 ? `<path d="M${x(sw.best.s)} ${ax - 24}H${x(bench.spark) - 4}m-8 -6l8 6l-8 6" fill="none" stroke="var(--ink)" stroke-width="2.4"/><text x="${(x(sw.best.s) + x(bench.spark)) / 2}" y="${ax - 32}" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">${num(sw.best.s - bench.spark)}° ${pt ? 'de atraso' : 'retard'}</text>` : ''}
    <path d="${sw.pts.map((p, i) => (i ? 'L' : 'M') + x(p.s).toFixed(1) + ' ' + Math.min(ax, y(p.imep)).toFixed(1)).join('')}" fill="none" stroke="var(--ink)" stroke-width="2.4"/>
    <text x="${x(sw.best.s)}" y="15" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">MBT</text>
    <path d="M${x(bench.spark)} ${cur}V${ax}" stroke="var(--ink)" stroke-width="1.5"/><circle cx="${x(bench.spark)}" cy="${cur}" r="6.5" fill="${bench.run.onset !== null ? 'var(--hot)' : 'var(--ink)'}" stroke="var(--bg)" stroke-width="2"/>`;
 }
 function speak() {
-  const { run: r, spark, auto } = bench, sw = sweep(bench.bar), pct = num(r.imep / sw.best.imep * 100, 1), k = r.onset !== null, pt = lang === 'pt', el = $('say');
+  const { run: r, spark, auto } = bench, sw = sweep(bench.bar), pct = num(r.imep / sw.best.imep * 100, 1), k = r.onset !== null, el = $('say');
   el.className = k ? 'say k' : 'say';
   const near = Math.abs(spark - sw.best.s) <= 2;
-  let a, b;
-  if (auto) {
-    a = sw.knock === null ? (pt ? `No MBT: ${pct}% do torque possível.` : `At MBT: ${pct}% of available torque.`) : (pt ? `Operando no limite de knock, com ${pct}% do torque.` : `Holding the knock limit at ${pct}% of available torque.`);
-    b = sw.knock === null ? (pt ? 'Nesta carga não há knock, então o controle deixa a ignição no ponto de melhor torque.' : 'This load is knock-free, so the controller leaves the spark at best torque.')
-      : (pt ? 'O controle atrasa a ignição ao detectar knock e depois avança aos poucos, à procura do limite.' : 'The controller retards on every knock event, then creeps forward again to find the limit.');
-  } else if (k) { a = pt ? 'Este cilindro está com knock.' : 'This cylinder is knocking.'; b = pt ? 'Atrase a ignição para sair da zona vermelha, ou ligue o controle de knock e veja o software resolver.' : 'Retard the spark to leave the red zone, or turn on knock control and watch the software do it.'; }
-  else if (near) { a = pt ? `Você achou o MBT: ${pct}% do torque possível.` : `You found MBT: ${pct}% of available torque.`; b = pt ? 'Aumente a carga: esse mesmo ponto passa a ter knock.' : 'Now raise the load: the same timing starts to knock.'; }
-  else { a = pt ? `Sem knock, com ${pct}% do torque possível.` : `No knock, at ${pct}% of available torque.`; b = pt ? (spark < sw.best.s ? 'Avance a ignição para se aproximar do MBT, o ponto de melhor torque.' : 'A ignição passou do MBT. Atrase para recuperar torque.') : (spark < sw.best.s ? 'Advance the spark to move toward MBT, the timing for best torque.' : 'The spark is past MBT. Retard it to win torque back.'); }
+  const ret = num(Math.max(0, sw.best.s - spark)); let a, b;
+  if (k) { a = P('Knock: the spark is too early.', 'Knock: a ignição está cedo demais.'); b = auto ? P('The controller retards it at once.', 'O controle a atrasa imediatamente.') : P('Retard it by moving the slider to the right, or turn on knock control and watch the software do it.', 'Atrase movendo o controle para a direita, ou ligue o controle de knock e veja o software resolver.'); }
+  else if (auto) {
+    a = sw.knock === null || sw.knock > sw.best.s ? P(`At MBT: ${pct}% of available torque.`, `No MBT: ${pct}% do torque possível.`) : P(`Spark retarded ${ret}° to stop the knock, at ${pct}% of available torque.`, `Ignição atrasada em ${ret}° para evitar o knock, com ${pct}% do torque possível.`);
+    b = sw.knock === null || sw.knock > sw.best.s ? P('This load is knock-free, so the controller leaves the spark at best torque.', 'Nesta carga não há knock, então o controle deixa a ignição no ponto de melhor torque.') : P('Every knock event retards the spark at once. Then it advances in small steps to find the limit again.', 'Cada evento de knock atrasa a ignição na hora. Depois ela avança em pequenos passos, à procura do limite.');
+  } else if (spark <= sw.late) { el.className = 'say k'; a = P(`Too late: only ${pct}% of available torque.`, `Tarde demais: só ${pct}% do torque possível.`);
+    b = P('Combustion turns unstable and the exhaust runs hot.', 'A combustão fica instável e o escape esquenta demais.') + (bench.bar > 1.2 ? P(' Under boost, the hot mixture also waits longer for the spark, which gives it more time to ignite on its own: pre-ignition.', ' Com pressão de turbo, a mistura quente também espera mais pela centelha e tem mais tempo para inflamar sozinha: a pré-ignição.') : ''); }
+  else if (spark <= sw.top && spark >= sw.low) { a = near ? P(`You found MBT: ${pct}% of available torque.`, `Você achou o MBT: ${pct}% do torque possível.`) : P(`Best range: no knock, at ${pct}% of available torque.`, `Faixa ideal: sem knock, com ${pct}% do torque possível.`);
+    b = near ? P('Now raise the load: the same timing starts to knock.', 'Aumente a carga: esse mesmo ponto passa a ter knock.') : P(`The spark is ${ret}° later than MBT, close to the earliest this load allows.`, `A ignição está ${ret}° depois do MBT, perto do limite que esta carga permite.`); }
+  else { a = P(`No knock, at ${pct}% of available torque.`, `Sem knock, com ${pct}% do torque possível.`); b = spark < sw.best.s ? P('There is room to advance the spark and win torque back.', 'Há espaço para adiantar a ignição e recuperar torque.') : P('The spark is earlier than MBT. Retard it to win torque back.', 'A ignição está antes do MBT. Atrase para recuperar torque.'); }
   const html = `<b>${a}</b> ${b}`; if (bench.note !== html) el.innerHTML = bench.note = html;
 }
 function update() {
   bench.run = Engine.run(bench.spark, bench.bar);
-  $('spark').value = bench.spark; $('sparkv').textContent = num(bench.spark, 1) + (lang === 'pt' ? '° antes do PMS' : '° before TDC');
+  $('spark').value = -bench.spark; $('sparkv').textContent = bench.spark === 0 ? P('at TDC', 'no TDC') : num(Math.abs(bench.spark), 1) + (bench.spark > 0 ? P('° before TDC', '° antes do TDC') : P('° after TDC', '° depois do TDC'));
+  $('spark').setAttribute('aria-valuetext', $('sparkv').textContent);
   $('auto').setAttribute('aria-pressed', bench.auto);
   document.querySelectorAll('#load button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.b === bench.bar));
   drawTrace(); drawHook(); speak(); drawEngine();
 }
 function controlStep() { // classic knock control: fast retard, slow recovery, capped at MBT
   const mbt = sweep(bench.bar).best.s, before = bench.spark;
-  if (bench.run.ki >= 1) bench.spark = Math.max(0, bench.spark - 3); else bench.spark += Math.max(-1, Math.min(.5, mbt - bench.spark));
+  if (bench.run.ki >= 1) bench.spark = Math.max(-20, bench.spark - 3); else bench.spark += Math.max(-1, Math.min(.5, mbt - bench.spark));
   if (bench.spark !== before) update();
 }
 const PLAY = on => `<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="${on ? 'M4 3h4v14H4zM12 3h4v14h-4z' : 'M5 3l12 7-12 7z'}" fill="currentColor"/></svg>`;
 const playIcon = () => { $('play').innerHTML = PLAY(bench.playing); $('play').setAttribute('aria-label', (lang === 'pt' ? (bench.playing ? 'Pausar' : 'Reproduzir') + ' animação' : (bench.playing ? 'Pause' : 'Play') + ' animation')); };
-$('spark').oninput = e => { bench.auto = false; bench.spark = +e.target.value; update(); };
+$('spark').oninput = e => { bench.auto = false; bench.spark = -e.target.value || 0; update(); };
 $('load').onclick = e => { const b = e.target.closest('button'); if (b) { bench.bar = +b.dataset.b; update(); } };
 $('auto').onclick = () => { bench.auto = !bench.auto; update(); };
 $('play').onclick = () => { bench.playing = !bench.playing; playIcon(); };
@@ -197,7 +203,7 @@ function drawSchem() {
   const d = DOMAINS[dom], box = $('schemwrap');
   box.scrollLeft = { fuel: 120, after: 560 }[dom] ?? 250;
   document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === dom));
-  $('domhead').innerHTML = `<div><h3>${T(d.t)}</h3><p>${T(d.x)}</p></div><div><p id="labtry">${LABS[dom] ? LABS[dom === 'adapt' ? adaptView : dom].try() : P('Spark too late and the engine loses torque. Spark too early and it knocks, which can damage it. Move the timing by hand, then let the software find the limit.', 'Com a faísca tarde demais, o motor perde torque. Cedo demais, ocorre knock, que pode danificá-lo. Ajuste o avanço à mão e depois deixe o software encontrar o limite.')}</p></div>`;
+  $('domhead').innerHTML = `<div><h3>${T(d.t)}</h3><p>${T(d.x)}</p></div><div><p id="labtry">${LABS[dom] ? LABS[dom === 'adapt' ? adaptView : dom].try() : P('A spark that comes too early makes the engine knock, which can damage it. Retarding the spark, even past top dead center (TDC), stops the knock but costs torque. Find the best range by hand, then let the software do it.', 'Uma ignição cedo demais causa knock, que pode danificar o motor. Atrasar a ignição, até mesmo para depois do ponto morto superior (TDC), elimina o knock, mas custa torque. Encontre a faixa ideal à mão e depois deixe o software fazer isso.')}</p></div>`;
   $('dom').innerHTML = `<ol class="chain">${d.f.map(a => `<li><b>${T(a[0])}</b><span>${T(a[1])}</span></li>`).join('')}</ol><div class="pts">${d.b.map(a => `<div><b>${T(a[0])}</b><span>${T(a[1])}</span></div>`).join('')}</div>`;
   showLab(dom); if (!LABS[dom]) { drawTrace(); drawHook(); drawEngine(); }
 }
