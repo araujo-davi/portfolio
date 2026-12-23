@@ -93,7 +93,7 @@ nav a:hover,nav a[aria-current]{color:var(--ink)}
 .word{font-size:clamp(26px,3vw,44px);font-weight:680;font-stretch:112%;letter-spacing:-.02em;line-height:1.05}
 .roles .co{height:44px;display:flex;align-items:center}.roles .co img{max-height:30px;max-width:150px;width:auto}
 :root[data-mode=light] #career .co img{filter:brightness(0) opacity(.8)}
-.roles .d{color:var(--mute);min-height:3.1em}.roles ul,.roles details ul{padding-left:18px;color:var(--mute);line-height:1.45}.roles li+li{margin-top:7px}.roles li::marker{color:var(--hot)}
+.roles .d{color:var(--mute);min-height:3.1em}.roles .was{color:var(--mute)}.roles ul,.roles details ul{padding-left:18px;color:var(--mute);line-height:1.45}.roles li+li{margin-top:7px}.roles li::marker{color:var(--hot)}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;text-decoration:underline;text-underline-offset:4px;color:var(--ink)}summary::-webkit-details-marker{display:none}
 
 .edu{display:grid;grid-template-columns:1fr 1fr;gap:48px clamp(28px,5vw,80px)}.edu article>p:not(.meta){margin-top:14px;color:var(--mute)}
