@@ -11,10 +11,10 @@ const label = (x, y, t, o = '') => `<text x="${x}" y="${y}" font-size="14" fill=
 const push = (a, v) => { a.push(v); if (a.length > SPAN) a.shift(); };
 // Strip chart of lambda against time, with the band where the catalyst works best.
 function lambdaStrip(el, data, top = 1.3, low = .75) {
-  const [W, H] = size(el), x = i => i / (SPAN - 1) * W, y = v => 8 + (top - clamp(v, low, top)) / (top - low) * (H - 16), off = SPAN - data.length;
-  el.innerHTML = `<rect x="0" width="${W}" y="${y(1.025)}" height="${y(.975) - y(1.025)}" fill="#6fa6c4" opacity=".45"/>
-   ${label(4, 20, P('Lean, too much air', 'Pobre, ar demais'))}${label(4, H - 9, P('Rich, too much fuel', 'Rica, combustível demais'))}${label(W - 4, y(1.025) - 7, P('Catalyst window', 'Janela do catalisador'), 'text-anchor="end"')}
-   <path d="${poly(data, i => x(i + off), y)}" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round"/><circle cx="${W - 5}" cy="${y(data.at(-1))}" r="5" fill="${Math.abs(data.at(-1) - 1) > .03 ? 'var(--hot)' : 'var(--ink)'}"/>`;
+  const [W, H] = size(el), x = i => i / (SPAN - 1) * W, y = v => 8 + (top - clamp(v, low, top)) / (top - low) * (H - 16), off = SPAN - data.length, band = Math.max(6, y(.99) - y(1.01));
+  el.innerHTML = `<rect x="0" width="${W}" y="${y(1) - band / 2}" height="${band}" fill="#6fa6c4" opacity=".45"/>
+   ${label(4, 20, P('Lean, too much air', 'Pobre, ar demais'))}${label(4, H - 9, P('Rich, too much fuel', 'Rica, combustível demais'))}${label(W - 4, y(1) - band / 2 - 7, P('Catalyst window', 'Janela do catalisador'), 'text-anchor="end"')}
+   <path d="${poly(data, i => x(i + off), y)}" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round"/><circle cx="${W - 5}" cy="${y(data.at(-1))}" r="5" fill="${Math.abs(data.at(-1) - 1) > .01 ? 'var(--hot)' : 'var(--ink)'}"/>`;
 }
 
 const LABS = {};
@@ -40,7 +40,7 @@ LABS.fuel = {
     lambdaStrip(c[0], this.lam);
     const [W, H] = size(c[1]), y = v => H / 2 - v / 28 * (H / 2 - 6), off = SPAN - this.cor.length;
     c[1].innerHTML = `<path d="M0 ${H / 2}H${W}" stroke="var(--rule)" stroke-width="1.5"/><path d="${poly(this.cor, i => (i + off) / (SPAN - 1) * W, y)}" fill="none" stroke="var(--hot)" stroke-width="2.6"/>`;
-    const l = this.meas, ex = clamp((l - 1) * 4, -1, 1), clean = Math.abs(l - 1) < .03, X = d => 62 + d.x * 218;
+    const l = this.meas, ex = clamp((l - 1) * 4, -1, 1), clean = Math.abs(l - 1) < .01, X = d => 62 + d.x * 218;
     const dots = this.dots.map(d => { const lean = d.r < Math.max(.12, ex), rich = d.r < Math.max(.12, -ex), past = X(d) > 214; if (!(lean || rich) || (past && clean)) return ''; return `<circle cx="${X(d)}" cy="${112 + d.y * 36}" r="4.5" fill="${ex > 0 || (ex > -.1 && d.y > .5) ? '#bfe3f7' : '#ffb27a'}"/>`; }).join('');
     pic.innerHTML = `<rect x="0" y="76" width="62" height="108" fill="var(--metal2)"/><path d="M16 96H46M16 112H46M16 128H46M16 144H46M16 160H46" stroke="var(--metal)" stroke-width="5"/>
      <path d="M62 104H280V156H62Z" fill="#b0608a"/><path d="M172 104L186 84H242L256 104V156L242 176H186L172 156Z" fill="#8f78b8"/><path d="M192 92V168M206 92V168M220 92V168M234 92V168" stroke="#fff" stroke-opacity=".45" stroke-width="3"/>${dots}
@@ -50,7 +50,7 @@ LABS.fuel = {
     return ['λ ' + num(l, 2), (this.cor.at(-1) > 0 ? '+' : '') + num(this.cor.at(-1)) + '%'];
   },
   say() {
-    const l = this.meas, off = Math.abs(l - 1) > .03;
+    const l = this.meas, off = Math.abs(l - 1) > .01;
     if (!off) return this.s.on ? [P('The mixture is on target.', 'A mistura está no alvo.'), P('The software keeps correcting the fuel so the catalyst can clean the exhaust. Try another injector error.', 'O software corrige o combustível continuamente para o catalisador limpar os gases. Tente outro erro do injetor.')] : [P('The mixture is on target, by luck.', 'A mistura está no alvo, por sorte.'), P('Without feedback, any error goes straight to the exhaust.', 'Sem realimentação, qualquer erro vai direto para o escapamento.')];
     return this.s.on ? [P('Correcting.', 'Corrigindo.'), P('The sensor reports oxygen in the exhaust, and the software adjusts the next injections.', 'O sensor informa o oxigênio nos gases, e o software ajusta as próximas injeções.'), 1]
       : [l > 1 ? P('The mixture is lean.', 'A mistura está pobre.') : P('The mixture is rich.', 'A mistura está rica.'), P('The catalyst only works well in the narrow blue band. Switch on the feedback.', 'O catalisador só funciona bem na faixa azul estreita. Ligue a realimentação.'), 1];
@@ -59,14 +59,14 @@ LABS.fuel = {
 
 /* ---------- knock: detection against learned background noise ---------- */
 LABS.knock = {
-  s: { oct: 89, rpm: 2500, on: false }, N: 56, MBT: 25,
-  try: () => P('A sensor on the engine block listens to every combustion. Lower the fuel quality or raise the engine speed, then switch on the protection.', 'Um sensor no bloco do motor escuta cada combustão. Reduza a qualidade do combustível ou suba a rotação e depois ligue a proteção.'),
-  ctl: () => [{ k: 'oct', label: P('Fuel octane', 'Octanagem'), min: 87, max: 98, step: 1, fmt: v => num(v) }, { k: 'rpm', label: P('Engine speed', 'Rotação'), min: 1000, max: 6000, step: 250, fmt: v => num(v) + ' rpm' }, { k: 'on', label: P('Knock protection', 'Proteção contra knock') }],
+  s: { oct: 93, rpm: 2500, on: false }, N: 56, MBT: 25,
+  try: () => P('A sensor on the engine block listens to every combustion. Lower the fuel quality until knock appears, then switch on the protection.', 'Um sensor no bloco do motor escuta cada combustão. Reduza a qualidade do combustível até o knock aparecer e depois ligue a proteção.'),
+  ctl: () => [{ k: 'oct', label: P('Fuel octane (RON)', 'Octanagem (RON)'), min: 91, max: 102, step: 1, fmt: v => num(v) }, { k: 'rpm', label: P('Engine speed', 'Rotação'), min: 1000, max: 6000, step: 250, fmt: v => num(v) + ' rpm' }, { k: 'on', label: P('Knock protection', 'Proteção contra knock') }],
   charts: () => [P('Vibration of each combustion and learned threshold', 'Vibração de cada combustão e limiar aprendido'), P('Spark advance, lower is later', 'Avanço de ignição, mais baixo é mais atrasado')],
   reset() { this.ev = []; this.spk = []; this.spark = this.MBT; this.noise = .2; this.c = 0; this.hit = 0; this.ph = 0; },
   step() {
     this.ph = (this.ph + 1 / 7) % 1; this.hit *= .86; if (this.c++ % 7) return;
-    const s = this.s, bg = .1 + .28 * (s.rpm - 1000) / 5000, limit = 9 + (s.oct - 87) * 1.65, rnd = Math.random();
+    const s = this.s, bg = .1 + .28 * (s.rpm - 1000) / 5000, limit = 9 + (s.oct - 91) * 1.65, rnd = Math.random();
     const quiet = bg * (.75 + .5 * Math.random()), v = Math.min(.84, quiet + Math.max(0, .035 * (this.spark - limit + 14 * rnd - 9))), thr = this.noise * 1.9 + .04, k = v > thr;
     this.noise += (bg * (.75 + .5 * Math.random()) - this.noise) * .12; // learned in a window without combustion
     this.ev.push({ v, thr, k }); if (this.ev.length > this.N) this.ev.shift();
@@ -123,15 +123,15 @@ LABS.torque = {
     c[0].innerHTML = `<path d="M${hi}Z" fill="#e8a25c" opacity=".38"/><path d="M${hi}" fill="none" stroke="var(--ink)" stroke-width="2.6"/><path d="M${lo}Z" fill="#6fa6c4" opacity=".55"/><path d="M${lo}" fill="none" stroke="#6fa6c4" stroke-width="2.6"/>
      <path d="M36 10V${H - 26}H${W}" fill="none" stroke="var(--mute)" stroke-width="1.5"/>${[1, 10, 50].map(p => label(30, y(p) + 5, p, 'text-anchor="end"')).join('')}${label(W - 4, H - 6, P('Volume', 'Volume'), 'text-anchor="end"')}${label(44, H - 6, P('Pressure in bar, log scale', 'Pressão em bar, escala log'))}
      ${label(x(Engine.vol(62)) + 6, y(this.P[242]) - 12, P('Combustion work', 'Trabalho da combustão'), 'style="fill:var(--ink);font-weight:600"')}${label(W - 14, y(this.pin * .93) + 18, P('Pumping: exhaust out, air in', 'Bombeamento: sai gás, entra ar'), 'text-anchor="end"')}<circle cx="${dx}" cy="${dy}" r="6" fill="var(--hot)" stroke="var(--bg)" stroke-width="2"/>`;
-    const Y = v => v / 16 * 200, b = 250, bars = [[14, this.imep, 0, '#e8a25c', 'IMEP', P('Combustion', 'Combustão')], [106, -this.pmep, this.nmep, '#6fa6c4', 'PMEP', P('Pumping', 'Bombeio')], [198, this.nmep, 0, 'var(--hot)', 'NMEP', P('Net', 'Líquido')]];
+    const Y = v => v / 16 * 200, b = 250, bars = [[14, this.imep, 0, '#e8a25c', 'IMEP', P('Combustion', 'Combustão')], [106, -this.pmep, this.nmep, '#6fa6c4', 'PMEP', P('Pumping', 'Bombeamento')], [198, this.nmep, 0, 'var(--hot)', 'NMEP', P('Net', 'Líquido')]];
     pic.innerHTML = `<path d="M0 ${b}H280" stroke="var(--mute)" stroke-width="2"/>` + bars.map(([X, v, base, col, n, t]) => `<rect x="${X}" width="68" y="${b - Y(base) - Y(Math.max(v, 0))}" height="${Math.max(2, Y(Math.max(v, 0)))}" fill="${col}"/><text x="${X + 34}" y="${b - Y(base) - Y(Math.max(v, 0)) - 10}" text-anchor="middle" font-size="17" font-weight="640" fill="var(--ink)">${n === 'PMEP' ? '−' : ''}${num(Math.abs(v), 1)}</text>${label(X + 34, b + 20, n, 'text-anchor="middle" style="font-weight:600;fill:var(--ink)"')}${label(X + 34, b + 38, t, 'text-anchor="middle"')}`).join('');
     return [P('torque from net work ', 'torque pelo trabalho líquido ') + num(this.tq) + ' Nm'];
   },
   say() {
     const best = sweepTorque(this.pin), loss = 1 - this.imep / best.imep, pump = -this.pmep / this.imep;
-    if (loss > .03) return [P(`Spark ${this.s.spark < best.s ? 'too late' : 'too early'}: ${num(loss * 100)}% of the combustion work is lost.`, `Ignição ${this.s.spark < best.s ? 'atrasada' : 'adiantada'} demais: ${num(loss * 100)}% do trabalho da combustão se perde.`), P('The estimate follows at once, so the torque promised to the driver stays correct.', 'A estimativa acompanha na hora, e o torque prometido ao motorista continua correto.'), 1];
+    if (loss > .03) return [P(`Spark ${this.s.spark < best.s ? 'too late' : 'too early'}: ${num(loss * 100)}% of the combustion work is lost.`, `Ignição ${this.s.spark < best.s ? 'atrasada' : 'adiantada'} demais: ${num(loss * 100)}% do trabalho da combustão se perde.`), this.s.spark < best.s ? P('The estimate follows at once, so the software knows the real torque and can add air to compensate.', 'A estimativa acompanha na hora. Assim, o software sabe o torque real e pode admitir mais ar para compensar.') : P('The estimate follows at once, so the software knows the real torque.', 'A estimativa acompanha na hora. Assim, o software sabe o torque real.'), 1];
     if (pump > .1) return [P(`Pumping takes ${num(pump * 100)}% of the work.`, `O bombeamento consome ${num(pump * 100)}% do trabalho.`), P('With little air, the engine spends effort pulling it past the throttle. Add air and the blue area shrinks.', 'Com pouco ar, o motor gasta esforço para puxá-lo pela borboleta. Aumente o ar e a área azul diminui.')];
-    return [P('Almost all the combustion work becomes net output.', 'Quase todo o trabalho da combustão vira saída líquida.'), P('Now move the spark away from its best point.', 'Agora afaste a ignição do melhor ponto.')];
+    return [P('Pumping takes very little of the combustion work.', 'O bombeamento consome muito pouco do trabalho da combustão.'), P('Now move the spark away from its best point.', 'Agora afaste a ignição do melhor ponto.')];
   }
 };
 const TQ = {}; // best spark for a load, cached
@@ -208,9 +208,9 @@ LABS.adapt = {
 
 /* ---------- adaptation: slow drift, learned with the sensors before and after the catalyst ---------- */
 LABS.drift = {
-  s: { err: -12, bias: 40, learn: false, down: false }, TARGET: .6,
+  s: { err: -12, bias: -40, learn: false, down: false }, TARGET: .6,
   try: () => P('Parts age, and the fuel slowly drifts away from its target. Learn that error with the upstream sensor, then use the downstream sensor to correct the upstream one. Months of driving are compressed into seconds.', 'As peças envelhecem e o combustível se afasta aos poucos do alvo. Aprenda esse erro com o sensor upstream e use o downstream para corrigir o próprio upstream. Meses de uso foram comprimidos em segundos.'),
-  ctl: () => [{ k: 'err', label: P('Fuel error from ageing', 'Erro de combustível por envelhecimento'), min: -18, max: 18, step: 1, fmt: v => (v > 0 ? '+' : '') + num(v) + '%' }, { k: 'bias', label: P('Upstream sensor ageing', 'Envelhecimento do sensor upstream'), min: -60, max: 60, step: 5, fmt: v => num(v) + ' mV' }, { k: 'learn', label: P('Long-term learning', 'Aprendizado de longo prazo') }, { k: 'down', label: P('Downstream correction', 'Correção pelo downstream') }],
+  ctl: () => [{ k: 'err', label: P('Fuel error from ageing', 'Erro de combustível por envelhecimento'), min: -18, max: 18, step: 1, fmt: v => (v > 0 ? '+' : '') + num(v) + '%' }, { k: 'bias', label: P('Upstream sensor shift from ageing', 'Desvio do sensor upstream por envelhecimento'), min: -60, max: 60, step: 5, fmt: v => (v > 0 ? '+' : '') + num(v) + ' mV' }, { k: 'learn', label: P('Long-term learning', 'Aprendizado de longo prazo') }, { k: 'down', label: P('Downstream correction', 'Correção pelo downstream') }],
   charts: () => [P('Fuel correction: fast and learned', 'Correção de combustível: rápida e aprendida'), P('Downstream sensor voltage', 'Tensão do sensor downstream')],
   reset() { this.i = 0; this.lt = 0; this.off = 0; this.lam = 1; this.st = 0; this.meas = 1; this.cat = 1; this.vd = .45; this.pipe = Array(9).fill(1); this.a = []; this.b = []; this.v = []; },
   onset(k) { if (k === 'learn' && !this.s.learn) { this.i += this.lt; this.lt = 0; } if (k === 'down' && !this.s.down) this.off = 0; },
@@ -218,8 +218,9 @@ LABS.drift = {
     const dt = 1 / HZ, s = this.s;
     this.lam = 1 / ((1 + s.err / 100) * (1 + this.st + this.lt)); this.pipe.push(this.lam); const l = this.pipe.shift();
     // Upstream sensor: 1 V per unit of lambda. Ageing shifts its voltage, the downstream loop adds an offset back.
-    this.meas += (l - s.bias / 1000 + this.off - this.meas) * dt / .13;
-    const e = this.meas - 1; this.i = clamp(this.i + e * 1.15 * dt, -.35, .35);
+    this.meas += (l + s.bias / 1000 + this.off - this.meas) * dt / .13;
+    const e = this.meas - .992; // the mixture that gives the downstream target voltage
+    this.i = clamp(this.i + e * 1.15 * dt, -.35, .35);
     if (s.learn) { const move = this.i * .35 * dt; this.lt += move; this.i -= move; }
     this.st = this.i + .22 * e;
     this.cat += (l - this.cat) * dt / 1.2; this.vd = .45 - .4 * Math.tanh((this.cat - 1) / .02); // switching sensor after the catalyst

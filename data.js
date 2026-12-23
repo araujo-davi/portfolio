@@ -80,11 +80,11 @@ const DOMAINS={
     "Cylinder-level demand"
    ],
    [
-    "PFI / GDI / PDI",
+    "PFI / DI / PDI",
     "Split and scheduling"
    ],
    [
-    "Closed-loop FAR",
+    "Closed-loop lambda",
     "Oxygen feedback"
    ],
    [
@@ -94,7 +94,7 @@ const DOMAINS={
   ],
   "f": [
    [
-    "Air mass + FAR target",
+    "Air mass + lambda target",
     "Desired mixture"
    ],
    [
@@ -221,7 +221,7 @@ const DOMAINS={
    ],
    [
     "NMEP capability",
-    "Net engine output"
+    "Net work on the piston"
    ],
    [
     "Constraint arbitration",
@@ -378,7 +378,7 @@ const DOMAINS={
     "Persistent correction"
    ],
    [
-    "Updated targets",
+    "Updated correction",
     "Improved accuracy"
    ]
   ],
@@ -451,6 +451,7 @@ const STAGES=[
   [
    "MIL",
    "SIL",
+   "PIL",
    "Unit verification"
   ]
  ],
@@ -469,7 +470,7 @@ const STAGES=[
   "06",
   "Calibration development",
   "Initial calibration and tuning support",
-  "Define parameter intent, initial values and commissioning guidance.",
+  "Define parameter intent, initial values and guidance for initial calibration.",
   [
    "Initial calibration",
    "Parameter strategy",
@@ -508,7 +509,7 @@ const STAGE_TOOLS=[
   "tools": [
    [
     "SystemDesk",
-    "System architecture"
+    "AUTOSAR architecture"
    ],
    [
     "CANdelaStudio",
@@ -546,11 +547,7 @@ const STAGE_TOOLS=[
     "Test & verification"
    ]
   ],
-  "methods": [
-   "Model-In-The-Loop",
-   "Software-In-The-Loop",
-   "Processor-In-The-Loop"
-  ]
+  "methods": []
  },
  {
   "tools": [
@@ -623,7 +620,7 @@ const PT={"JAN 2023 – SEP 2024":"JAN 2023 – SET 2024",
 "LinkedIn profile ↗":"Perfil no LinkedIn ↗",
 "SEP 2022 – JAN 2023":"SET 2022 – JAN 2023",
 "SEP 2024 – PRESENT":"SET 2024 – ATUAL",
-"· SERVICE FOR STELLANTIS":"· PRESTANDO SERVIÇO À STELLANTIS",
+"· WORKING ON STELLANTIS PROGRAMS":"· EM PROJETOS DA STELLANTIS",
 "Controls Engineer":"Engenheiro de Controles",
 "Controls Engineer + Scrum Master":"Engenheiro de Controles + Scrum Master",
 "Controls Engineer + Product Owner":"Engenheiro de Controles + Product Owner",
@@ -671,11 +668,11 @@ const PT={"JAN 2023 – SEP 2024":"JAN 2023 – SET 2024",
 "Fuel mass target":"Massa de combustível alvo",
 "Cylinder-level demand":"Demanda por cilindro",
 "Split and scheduling":"Divisão e sequenciamento",
-"Closed-loop FAR":"FAR em malha fechada",
+"Closed-loop lambda":"Lambda em malha fechada",
 "Oxygen feedback":"Realimentação de oxigênio",
 "Fuel dynamics":"Dinâmica do combustível",
 "Wall-film effects":"Efeitos de wall-film",
-"Air mass + FAR target":"Massa de ar + FAR alvo",
+"Air mass + lambda target":"Massa de ar + lambda alvo",
 "Desired mixture":"Mistura desejada",
 "Cylinder fuel mass":"Massa de combustível por cilindro",
 "Base request":"Requisição base",
@@ -733,7 +730,7 @@ const PT={"JAN 2023 – SEP 2024":"JAN 2023 – SET 2024",
 "PMEP estimation":"Estimativa de PMEP",
 "Pumping contribution":"Contribuição de bombeamento",
 "NMEP capability":"Capacidade de NMEP",
-"Net engine output":"Saída líquida do motor",
+"Net work on the piston":"Trabalho líquido no pistão",
 "Constraint arbitration":"Arbitragem de restrições",
 "System limits":"Limites do sistema",
 "Combustion inputs":"Entradas da combustão",
@@ -800,7 +797,7 @@ const PT={"JAN 2023 – SEP 2024":"JAN 2023 – SET 2024",
 "Sensor feedback":"Realimentação do sensor",
 "Filtering & learning":"Filtragem e aprendizado",
 "Persistent correction":"Correção persistente",
-"Updated targets":"Alvos atualizados",
+"Updated correction":"Correção atualizada",
 "Improved accuracy":"Maior precisão",
 "measured response":"resposta medida",
 "learned correction":"correção aprendida",
@@ -857,7 +854,7 @@ const PT={"JAN 2023 – SEP 2024":"JAN 2023 – SET 2024",
 "MATLAB/Simulink Model-in-the-Loop simulation and controls validation":"Simulação Model-in-the-Loop e validação de controles com MATLAB/Simulink",
 "Python and C++ tools supporting calibration and data-analysis workflows":"Ferramentas em Python e C++ para suporte à calibração e análise de dados",
 "Calibration dataset management and development traceability with ETAS INCA":"Gerenciamento de datasets de calibração e rastreabilidade do desenvolvimento com ETAS INCA",
-"Technical sponsor for control-system software components and their delivery":"Responsável técnico por componentes de software do sistema de controle e por sua entrega",
+"Technical owner of control-system software components, through to delivery":"Responsável técnico por componentes de software do sistema de controle e por sua entrega",
 "Interpretation and development support of functional and control requirements":"Interpretação e suporte ao desenvolvimento de requisitos funcionais e de controle",
 "AUTOSAR software architecture and interface definition":"Arquitetura de software AUTOSAR e definição de interfaces",
 "Physics-based model development in MATLAB/Simulink and embedded software integration":"Desenvolvimento de modelos físicos em MATLAB/Simulink e integração de software embarcado",
@@ -866,13 +863,13 @@ const PT={"JAN 2023 – SEP 2024":"JAN 2023 – SET 2024",
 "Scrum Master responsibilities spanning sprint planning, execution alignment and blocker removal":"Responsabilidades de Scrum Master envolvendo planejamento de sprints, alinhamento da execução e remoção de impedimentos",
 "Technical ownership and prioritization of the Combustion & Aftertreatment controls portfolio":"Responsabilidade técnica e priorização do portfólio de controles de Combustão e Pós-tratamento",
 "Product Owner responsibilities for backlog priorities, program demands and production-release content":"Responsabilidades de Product Owner pelas prioridades do backlog, demandas dos programas e conteúdo de releases de produção",
-"Lead control-design reviews and technical approvals across requirements, implementation and validation":"Liderança de revisões de projetos de controle e aprovações técnicas entre requisitos, implementação e validação",
+"Control-design reviews and technical approvals across requirements, implementation and validation":"Revisões de projetos de controle e aprovações técnicas entre requisitos, implementação e validação",
 "Technical direction for new control strategies and advanced feature development":"Direcionamento técnico de novas estratégias de controle e desenvolvimento de funções avançadas",
-"Cross-functional technical leadership for complex system issues and program alignment":"Liderança técnica multidisciplinar para problemas complexos de sistema e alinhamento com os programas",
+"Root-cause investigations with controls software, calibration, validation and AUTOSAR architecture teams and basic-software (BSW) suppliers":"Análises de causa raiz com os times de software de controle, calibração, validação e arquitetura AUTOSAR e com fornecedores de software básico (BSW)",
 "Hands-on contribution to control design, technical decisions and engineering problem solving":"Contribuição prática em projeto de controles, decisões técnicas e resolução de problemas de engenharia",
 "Product Applications":"Aplicações em Produto",
 "Controls across diverse propulsion architectures":"Controles em diferentes arquiteturas de propulsão",
-"Control strategies developed across different engine configurations, performance targets and electrification contexts.":"Estratégias de controle desenvolvidas para diferentes configurações de motor, metas de desempenho e contextos de eletrificação.",
+"Three engines I work on as Product Owner for combustion and aftertreatment controls.":"Três motores em que atuo como Product Owner dos controles de combustão e pós-tratamento.",
 "Production applications":"Aplicações em produção",
 "Advanced combustion":"Combustão avançada",
 "High-output propulsion":"Propulsão de alto desempenho",
@@ -902,8 +899,8 @@ const PT={"JAN 2023 – SEP 2024":"JAN 2023 – SET 2024",
 "Turn system objectives into traceable, implementation-ready control behavior.":"Converter os objetivos do sistema em comportamentos de controle rastreáveis e prontos para implementação.",
 "Develop production logic, state machines, physical models and calibration interfaces.":"Desenvolver lógicas de produção, máquinas de estados, modelos físicos e interfaces de calibração.",
 "Verify boundary conditions and requirement-based behavior before integration.":"Verificar condições de contorno e comportamentos baseados em requisitos antes da integração.",
-"Support generated code, AUTOSAR interfaces and embedded dependencies.":"Suportar código gerado, interfaces AUTOSAR e dependências do software embarcado.",
-"Define parameter intent, initial values and commissioning guidance.":"Definir o propósito dos parâmetros, valores iniciais e orientações de comissionamento.",
+"Support generated code, AUTOSAR interfaces and embedded dependencies.":"Dar suporte à integração do código gerado, das interfaces AUTOSAR e das dependências do software embarcado.",
+"Define parameter intent, initial values and guidance for initial calibration.":"Definir o propósito dos parâmetros, os valores iniciais e as orientações para a calibração inicial.",
 "Analyze behavior, reproduce issues and close the loop into design.":"Analisar comportamentos, reproduzir problemas e retroalimentar o projeto com as conclusões.",
 "Alignment":"Alinhamento",
 "Feasibility":"Viabilidade",
@@ -920,7 +917,7 @@ const PT={"JAN 2023 – SEP 2024":"JAN 2023 – SET 2024",
 "Bench testing":"Testes em bancada",
 "Root cause":"Causa raiz",
 "Lifecycle":"Ciclo de vida",
-"System architecture":"Arquitetura de sistema",
+"AUTOSAR architecture":"Arquitetura AUTOSAR",
 "Diagnostics":"Diagnósticos",
 "Numerical engineering":"Engenharia numérica",
 "Model-based design":"Desenvolvimento baseado em modelos",
@@ -965,7 +962,7 @@ const PT={"JAN 2023 – SEP 2024":"JAN 2023 – SET 2024",
 "Mechanical engineering established my foundation in physical systems and control. My recent automotive engineering specialization expanded that perspective to vehicle dynamics, electrified propulsion, high-voltage systems and complete vehicle development.":"A engenharia mecânica estabeleceu minha base em sistemas físicos e controle. Minha especialização recente em engenharia automotiva ampliou essa visão para dinâmica veicular, propulsão eletrificada, sistemas de alta tensão e desenvolvimento completo do veículo.",
 "Automotive Engineering & Mobility — Hybrid and Electric Vehicles":"Engenharia Automotiva e Mobilidade — Veículos Híbridos e Elétricos",
 "Completed":"Concluído",
-"Advanced specialization spanning vehicle engineering and electrified propulsion, connecting conventional powertrain knowledge with the architecture, energy systems and validation challenges of hybrid and electric vehicles.":"Especialização avançada em engenharia veicular e propulsão eletrificada, conectando conhecimentos de powertrain convencional à arquitetura, aos sistemas de energia e aos desafios de validação de veículos híbridos e elétricos.",
+"Postgraduate specialization spanning vehicle engineering and electrified propulsion, connecting conventional powertrain knowledge with the architecture, energy systems and validation challenges of hybrid and electric vehicles.":"Pós-graduação (especialização) em engenharia veicular e propulsão eletrificada, conectando conhecimentos de powertrain convencional à arquitetura, aos sistemas de energia e aos desafios de validação de veículos híbridos e elétricos.",
 "Hybrid & Electric Propulsion":"Propulsão Híbrida e Elétrica",
 "Vehicle Engineering":"Engenharia Veicular",
 "Modeling, Simulation & Testing":"Modelagem, Simulação e Testes",
