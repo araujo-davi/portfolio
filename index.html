@@ -49,12 +49,12 @@
 <section class="hero">
   <div class="intro">
     <p class="role">Automotive Control Software Development Engineer</p>
-    <h1><span>I'm Davi Araújo.</span> <span class="what">I combine technical leadership with hands-&NoBreak;on software development.</span></h1>
-    <p class="lead">A mechanical engineer by training, I am Product Owner for combustion and exhaust aftertreatment controls at Stellantis, taking vehicle functions from the first requirement to production.</p>
+    <h1><span>I'm Davi Araújo.</span> <span class="what">I combine technical leadership with hands-&NoBreak;on automotive software development.</span></h1>
+    <p class="lead">A mechanical engineer by training, I am Product Owner and technical lead for combustion and exhaust aftertreatment controls at Stellantis. Within a global team, I guide each vehicle function from its first requirement to production.</p>
     <div class="acts"><a class="btn main" href="#contact">Get in touch</a><a class="btn" href="Davi_Araujo_Resume.pdf">Résumé</a><a class="btn" href="https://www.linkedin.com/in/davi-c-araujo/">LinkedIn</a></div>
   </div>
   <div class="face"><img src="img/fotodavi.jpg" alt="Portrait of Davi Araújo" width="1065" height="1200"></div>
-  <dl class="facts"><div><dt>Current role</dt><dd>Product Development Coordinator at Stellantis</dd></div><div><dt>Experience</dt><dd>Bosch and Stellantis, since 2022</dd></div><div><dt>Latest degree</dt><dd>Hybrid and electric vehicles, Instituto Mauá, 2026</dd></div><div><dt>Location and languages</dt><dd>São Paulo, Brazil. Native Portuguese, fluent English</dd></div></dl>
+  <dl class="facts"><div><dt>Current role</dt><dd>Product Development Coordinator at Stellantis</dd></div><div><dt>Experience</dt><dd>Stellantis since 2024. Bosch from 2022 to 2024, starting in the Young Talent Internship Program</dd></div><div><dt>Latest degree</dt><dd>Automotive Engineering Specialization in Hybrid and Electric Vehicles, Instituto Mauá, 2026</dd></div><div><dt>Location and languages</dt><dd>São Paulo, Brazil. Native Portuguese, fluent English</dd></div></dl>
 </section>
 
 <section id="bring" class="deep">
@@ -83,9 +83,10 @@
       <div class="phead"><span>Cylinder pressure</span><span id="pmax"></span></div>
       <svg id="trace" role="img" aria-label="Cylinder pressure against crank angle"></svg>
       <div class="phead"><label for="spark">Torque by spark timing</label><output id="sparkv" for="spark"></output></div>
-      <div class="hook"><svg id="hook" aria-hidden="true"></svg><input id="spark" class="rng" type="range" min="0" max="45" step="0.5" value="22"></div>
+      <div class="hook"><svg id="hook" aria-hidden="true"></svg><input id="spark" class="rng" type="range" min="-45" max="20" step="0.5" value="-22"></div>
+      <div class="ends"><span>← Advance</span><span class="key"><i class="kn"></i><span>Knock</span><i class="ok"></i><span>Best range</span><i class="lt"></i><span>Too late</span></span><span>Retard →</span></div>
       <div class="ctl">
-        <div class="seg" id="load" role="group" aria-label="Engine load"><button type="button" data-b="0.5">Low load</button><button type="button" data-b="0.85">Mid load</button><button type="button" data-b="1.15">High load</button></div>
+        <div class="seg" id="load" role="group" aria-label="Engine load"><button type="button" data-b="0.5">Low load</button><button type="button" data-b="1">High load</button><button type="button" data-b="1.8">Turbo boost</button></div>
         <button id="auto" class="sw" type="button" aria-pressed="false"><i></i><span>Knock control</span></button>
       </div>
     </div>

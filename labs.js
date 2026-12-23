@@ -62,7 +62,7 @@ LABS.knock = {
   s: { oct: 89, rpm: 2500, on: false }, N: 56, MBT: 25,
   try: () => P('A sensor on the engine block listens to every combustion. Lower the fuel quality or raise the engine speed, then switch on the protection.', 'Um sensor no bloco do motor escuta cada combustão. Reduza a qualidade do combustível ou suba a rotação e depois ligue a proteção.'),
   ctl: () => [{ k: 'oct', label: P('Fuel octane', 'Octanagem'), min: 87, max: 98, step: 1, fmt: v => num(v) }, { k: 'rpm', label: P('Engine speed', 'Rotação'), min: 1000, max: 6000, step: 250, fmt: v => num(v) + ' rpm' }, { k: 'on', label: P('Knock protection', 'Proteção contra knock') }],
-  charts: () => [P('Vibration of each combustion and learned threshold', 'Vibração de cada combustão e limiar aprendido'), P('Spark advance', 'Avanço de ignição')],
+  charts: () => [P('Vibration of each combustion and learned threshold', 'Vibração de cada combustão e limiar aprendido'), P('Spark advance, lower is later', 'Avanço de ignição, mais baixo é mais atrasado')],
   reset() { this.ev = []; this.spk = []; this.spark = this.MBT; this.noise = .2; this.c = 0; this.hit = 0; this.ph = 0; },
   step() {
     this.ph = (this.ph + 1 / 7) % 1; this.hit *= .86; if (this.c++ % 7) return;
