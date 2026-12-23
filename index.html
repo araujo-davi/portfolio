@@ -102,7 +102,7 @@
   <div class="vee"><svg viewBox="0 0 700 300" preserveAspectRatio="none" aria-hidden="true"><path d="M50 30 L250 270 H350 L650 30" /></svg><div id="vee"></div></div>
   <div id="stage" aria-live="polite"></div>
   <div class="trail"><h3>One requirement, followed to its test</h3>
-    <ol class="chain"><li><b>Functional requirement</b><span>The engine shall be protected from knock while giving up as little torque as possible.</span></li><li><b>Control design requirement</b><span>On a knock event, retard the spark at once, then recover it in small steps up to MBT.</span></li><li><b>Model</b><span>The logic behind the knock protection you can try above.</span></li><li><b>Test</b><span>Force a knock event, then confirm the retard, the recovery and the MBT limit.</span></li></ol>
+    <ol class="chain"><li><b>Functional requirement</b><span>The engine shall be protected from knock while giving up as little torque as possible.</span></li><li><b>Control design requirement</b><span>On a knock event, retard the spark at once, then recover it in small steps up to MBT.</span></li><li><b>Model</b><span>A Simulink model that detects knock and commands the spark: immediate retard, gradual recovery and a limit at MBT. Code for the control unit is generated from it.</span></li><li><b>Test</b><span>Force a knock event, then confirm the retard, the recovery and the MBT limit.</span></li></ol>
     <p>Illustrative example written for this page. <a href="#demo" id="tryknock">Try the knock protection</a></p></div>
 </section>
 

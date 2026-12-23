@@ -19,7 +19,7 @@ Object.assign(PT, {
   'One requirement, followed to its test': 'Um requisito, acompanhado até o teste', 'Functional requirement': 'Requisito funcional', 'Control design requirement': 'Requisito de projeto de controle', 'Model': 'Modelo', 'Test': 'Teste',
   'The engine shall be protected from knock while giving up as little torque as possible.': 'O motor deve ser protegido contra knock, abrindo mão do mínimo de torque possível.',
   'On a knock event, retard the spark at once, then recover it in small steps up to MBT.': 'Ao detectar knock, atrasar a ignição de imediato e depois recuperar em pequenos passos até o MBT.',
-  'The logic behind the knock protection you can try above.': 'A lógica por trás da proteção contra knock que você pode testar acima.',
+  'A Simulink model that detects knock and commands the spark: immediate retard, gradual recovery and a limit at MBT. Code for the control unit is generated from it.': 'Um modelo em Simulink que detecta o knock e comanda a ignição: atraso imediato, recuperação gradual e limite no MBT. Dele é gerado o código para a central eletrônica.',
   'Force a knock event, then confirm the retard, the recovery and the MBT limit.': 'Forçar um evento de knock e confirmar o atraso, a recuperação e o limite no MBT.',
   'Illustrative example written for this page.': 'Exemplo ilustrativo, escrito para esta página.', 'Try the knock protection': 'Testar a proteção contra knock',
   'Résumé': 'Currículo', 'Published article': 'Artigo publicado', 'Fuel temperature': 'Temperatura do combustível', 'Feedback': 'Realimentação',
